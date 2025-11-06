@@ -11,8 +11,6 @@ export const RoomList: FC<RoomListProps> = ({ display }) => {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  console.log(display);
-
   useEffect(() => {
     const fetchRooms = async () => {
       setLoading(true);
@@ -44,14 +42,15 @@ export const RoomList: FC<RoomListProps> = ({ display }) => {
           const mins = Math.max(
             0,
             Math.ceil(
-              (new Date(room.nextAvailable).getTime() - Date.now()) / 60000
-            )
+              (new Date(room.nextAvailable).getTime() - Date.now()) / 60000,
+            ),
           );
           const canBook = mins <= 60 && room.capacity >= 2;
           return (
             <li key={room.id}>
               {room.name}
               {canBook ? <span>Can book</span> : <span>Cannot book</span>}
+              {display}
             </li>
           );
         })}

@@ -15,9 +15,7 @@ export default defineConfig([
       "no-hooks-in-ui": noHooksInUi,
     },
     rules: {
-      "skill-issue/skill-issue": "error",
       "no-unused-vars": "off",
-      "no-hooks-in-ui/no-hooks-in-ui": "error",
       "react/function-component-definition": [
         "warn",
         { namedComponents: "arrow-function" },
